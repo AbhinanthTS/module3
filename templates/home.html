@@ -1,0 +1,64 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .home-section {
+        margin-top: 40px;
+    }
+
+    .card {
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+    }
+
+    .card i {
+        font-size: 40px;
+        margin-bottom: 15px;
+        color: #0d6efd;
+    }
+</style>
+
+<div class="container-fluid home-section">
+    <center>
+        <h1 class="mb-4"><b>Welcome Home</b></h1>
+        <p class="text-muted mb-5">AADHI Tuition Center Management System</p>
+    </center>
+
+    <div class="row justify-content-center">
+        <div class="col-md-3 mb-4">
+            <div class="card text-center p-4">
+                <i class="fa fa-user-plus"></i>
+                <h5 class="mt-3">Teacher Signup</h5>
+                <p class="text-muted">Register as a teacher and join us</p>
+                <a href="{% url 'teacher_signup' %}" class="btn btn-outline-info btn-sm">Register</a>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card text-center p-4">
+                <i class="fa fa-graduation-cap"></i>
+                <h5 class="mt-3">Student Signup</h5>
+                <p class="text-muted">Register as a student.</p>
+                <a href="{% url 'student_signup' %}" class="btn btn-outline-info btn-sm">Register</a>
+            </div>
+        </div>
+
+        
+        <div class="col-md-3 mb-4">
+            <div class="card text-center p-4">
+                <i class="fa fa-sign-in-alt"></i>
+                <h5 class="mt-3">Login</h5>
+                <p class="text-muted">Access your dashboard</p>
+                <a href="{% url 'loginpage' %}" class="btn btn-outline-info btn-sm">Login</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

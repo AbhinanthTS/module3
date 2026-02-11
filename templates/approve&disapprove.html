@@ -1,0 +1,77 @@
+{% extends 'navbar2.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+                    {% for message in messages %}
+                    <h5>
+                        <div class="alert alert-info mt-5" style="width: 100%; text-align: center;">
+                            {{ message }}
+
+                        </div>
+                    </h5>
+                    {% endfor %}
+
+                </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-3">
+                <div class="nav_box ">
+                    {% include 'admin_verticalnav.html' %}
+
+                </div>
+
+            </div>
+            <div class="col-sm-9">
+                <div class="box text-center mt-3">
+                    <h4><b>STUDENTS DETAILS</b></h4>
+                <table class="table table-striped">
+                    <thead>
+                        
+                        <tr>
+                            <th scope="col">USER TYPE</th>
+                            <th scope="col">NAME</th>
+                            <th scope="col">EMAIL</th>
+                            <th scope="col" colspan="2">ACTION</th>
+                        </tr>
+                        
+                    </thead>
+
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                           <td>
+                            {% if user.user_type == "2" %}Teacher
+                            {% elif user.user_type == "3" %}Student
+                            {% else %} Unknown{% endif %}
+                           </td>
+                            <td>{{ user.first_name }} {{ user.last_name }}</td>
+                            <td>{{ user.email }}</td>
+
+                            
+                            <td>
+                                {% if user.status == 0 %}<a href="{% url 'approve' user.id %}" class="btn btn-outline-warning">APPROVE</a>
+                            <a href="{% url 'disapprove' user.id %}" class="btn btn-danger">DISAPPROVE</a>
+                        
+                            {% elif user.status == 1 %}
+                            <button class="btn btn-info" disabled>Approved</button>
+                            {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        
+
+
+                    </tbody>
+                </table>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+{% endblock %}

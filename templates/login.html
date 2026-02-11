@@ -1,0 +1,79 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+    <style>
+        .box {
+            background-color: white;
+            margin-top: 500px;
+            padding: 20px;
+            margin: auto;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            margin-top: 100px;
+        }
+        .section_1{
+            text-align: center;
+            margin-top: 50px;
+
+        }
+       h1{
+        font-family: Georgia, 'Times New Roman', Times, serif;
+       }
+    </style>
+</head>
+
+<body>
+    
+    <div class="container-fluid">
+
+    
+        <div class="row">
+    <div class="col-sm-12">
+        <div class="box shadow mt-5">
+            <div class="container-fluid">
+    {% for message in messages %}
+    <h5>
+        <div class="alert alert-danger mt-5" style="width: 100%;">
+            {{ message }}
+
+        </div>
+    </h5>
+    {% endfor %}
+
+</div>
+            <h3 class="text-center">LOGIN PAGE</h3>
+
+            <form method="post" action="{% url 'login1' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input type="text" name="username"
+                           placeholder="Enter Username"
+                           class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" name="password"
+                           placeholder="Enter Password"
+                           class="form-control">
+                </div>
+
+                <button type="submit"
+                        class="btn btn-block btn-outline-info rounded-pill">
+                    LOGIN
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+</div>
+
+
+    </div>
+
+{% endblock %}

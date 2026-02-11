@@ -1,0 +1,47 @@
+{% extends 'navbar2.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f5f7fa;
+    }
+
+    .body_section {
+        margin-top: 80px;
+        padding: 40px;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+    h1 {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #6c757d;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-3">
+            {% include 'admin_verticalnav.html' %}
+
+        </div>
+
+        <div class="col-sm-9 ">
+            <div class="body_section">
+                <h1><b>Admin Panel</b></h1>
+                <p>Manage teachers, students, and approvals from here</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .box {
+        margin: auto;
+        width: 500px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    h3 {
+        text-align: center;
+        padding-bottom: 30px;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="box shadow">
+                <div class="container-fluid">
+                    {% for message in messages %}
+                    <h5>
+                        <div class="alert alert-danger mt-5" style="width: 100%;">
+                            {{ message }}
+
+                        </div>
+                    </h5>
+                    {% endfor %}
+
+                </div>
+                <h3><b>Student Form</b></h3>
+                <form action="{% url 'add_student' %}" onsubmit="return validate()" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" id="first_name" name="first_name" placeholder="First Name:"
+                            class="form-control">
+                        <span style="color: red;" id="fnameError"></span>
+
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="last_name" name="last_name" placeholder="Last Name:"
+                            class="form-control">
+                        <span style="color: red;" id="lnameError"></span>
+
+
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="username" name="username" placeholder="Username:" class="form-control">
+                        <span style="color: red;" id="usernameError"></span>
+
+
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="age" name="age" placeholder="Age:" class="form-control">
+                        <span style="color: red;" id="ageError"></span>
+
+
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Email:" class="form-control">
+                        <span style="color: red;" id="emailError"></span>
+
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="mobile" name="pho" placeholder="PhoneNo:" class="form-control">
+                        <span style="color: red;" id="phoError"></span>
+
+
+                    </div>
+                    <div class="form-group">
+                        <input type="hidden" id="exampleInputPassword" name="text" class="form-control" value="3">
+
+                    </div>
+                    <div class="form-group">
+                        <input type="file" name="file" class="form-control" accept="image/">
+
+                    </div>
+                    <div class="form-group">
+                        <label>Course</label>
+                        <select name="sel" class="form-control p-1">
+                            <option value="java">java</option>
+                            <option value="PHP">PHP</option>
+                            <option value="Python">Python</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-block btn-outline-info">SUBMIT</button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function validate() {
+        first_name = document.getElementById('first_name').value;
+        last_name = document.getElementById('last_name').value;
+        username = document.getElementById('username').value;
+        age = document.getElementById('age').value;
+        email = document.getElementById('email').value;
+
+
+        a = true;
+
+        if (first_name == '') {
+            document.getElementById('fnameError').innerHTML = 'First name is required!'
+            a = false;
+        }
+        if (last_name == '') {
+            document.getElementById('lnameError').innerHTML = 'Last name is required!'
+            a = false;
+        }
+        if (username == '') {
+            document.getElementById('usernameError').innerHTML = 'Username is required!'
+            a = false;
+
+        }
+        if (age == '') {
+            document.getElementById('ageError').innerHTML = 'Age is required!'
+            a = false;
+        }
+        emailpatterns = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email == '') {
+            document.getElementById('emailError').innerHTML = 'Email is required';
+            a = false;
+        }
+        else if (!emailpatterns.test(email)) {
+            document.getElementById('emailError').innerHTML = 'Invalid email'
+            a = false;
+
+        }
+        return a;
+    }
+
+</script>
+
+{% endblock %}

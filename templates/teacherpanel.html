@@ -1,0 +1,58 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .page-wrapper {
+        padding-top: 20px; /* responsive spacing instead of fixed margin */
+    }
+
+    .body_section {
+        padding: 40px;
+        min-height: 300px;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    h1 {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        color: #2c3e50;
+    }
+
+    /* Make sidebar full height */
+    .sidebar-container {
+        height: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .sidebar-container {
+            min-height: auto;
+        }
+    }
+</style>
+
+<div class="container-fluid page-wrapper">
+    <div class="row">
+        <!-- Sidebar Column -->
+        <div class="col-sm-4 col-12 mb-3">
+            <div class="sidebar-container">
+                {% include 'teacher_navbar.html' %}
+            </div>
+        </div>
+
+        <!-- Main Content Column -->
+        <div class="col-sm-8 col-12">
+            <div class="body_section">
+                <h1><b>Teacher Panel</b></h1>
+                <p class="text-muted">Welcome to your dashboard</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
